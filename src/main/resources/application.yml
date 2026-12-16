@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: binance-price-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/prices}
+    username: ${DB_USER:prices}
+    password: ${DB_PASSWORD:prices}
+  mvc:
+    problemdetails:
+      enabled: true
+
+binance:
+  base-url: ${BINANCE_BASE_URL:https://api.binance.com}
+  symbol: ${BINANCE_SYMBOL:BNBUSDT}
+  poll-interval: ${BINANCE_POLL_INTERVAL:PT30S}
+  connect-timeout: ${BINANCE_CONNECT_TIMEOUT:PT3S}
+  read-timeout: ${BINANCE_READ_TIMEOUT:PT10S}
+  fallback-cooldown: ${BINANCE_FALLBACK_COOLDOWN:PT1M}
